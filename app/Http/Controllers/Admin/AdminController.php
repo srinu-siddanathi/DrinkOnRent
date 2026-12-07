@@ -43,7 +43,13 @@ class AdminController extends Controller
     {
         $totalCustomers = Customer::count();
         $activeSubscriptions = Subscription::where('status', 'active')->count();
-        $inactiveSubscriptions = Subscription::where('status', '!=', 'active')->count();
+        $inactiveSubscriptions = Subscription::where('status', '!=', 'active')
+            ->whereDoesntHave('customer.subscriptions', function ($activeSubscriptionQuery) {
+                $activeSubscriptionQuery
+                    ->where('status', 'active')
+                    ->where('end_date', '>', now());
+            })
+            ->count();
         $latestServicesQuery = $this->latestServicesPerCustomerQuery();
         $servicesSoonCount = (clone $latestServicesQuery)
             ->whereDate('services.expiry_date', '>=', today())

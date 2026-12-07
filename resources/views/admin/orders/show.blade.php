@@ -7,7 +7,7 @@
         <div class="px-4 py-5 sm:p-6">
             <div class="flex justify-between items-center">
                 <h2 class="text-lg font-medium text-gray-900">Order #{{ $order->id }}</h2>
-                <a href="{{ route('admin.orders.index') }}" class="text-indigo-600 hover:text-indigo-900">Back to List</a>
+                <a href="{{ $backUrl ?? route('admin.orders.index') }}" class="text-indigo-600 hover:text-indigo-900">Back to List</a>
             </div>
 
             <div class="mt-4 grid grid-cols-2 gap-4">

@@ -24,6 +24,7 @@ class Customer extends Authenticatable
         'area',
         'next_service_reminder',
         'id_proof',
+        'profile_picture',
         'is_phone_verified',
     ];
 

@@ -4,6 +4,40 @@
 
 @section('content')
 <div class="space-y-6">
+    <div>
+        <a href="{{ route('admin.customers.index') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            Back to All Customers
+        </a>
+    </div>
+
+    <!-- Profile Picture Card -->
+    <div class="bg-white shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+            <h3 class="text-lg font-medium text-gray-900">Profile Picture</h3>
+            <div class="mt-4 flex items-center gap-4">
+                <div class="w-24 h-24 rounded-full overflow-hidden border border-gray-300 bg-gray-100 flex items-center justify-center">
+                    @if($customer->profile_picture)
+                        <img src="{{ route('admin.customers.show-profile-picture', $customer) }}" alt="Customer profile" class="w-full h-full object-cover">
+                    @else
+                        <svg class="w-12 h-12 text-gray-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.418 0-8 2.239-8 5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1c0-2.761-3.582-5-8-5Z"/>
+                        </svg>
+                    @endif
+                </div>
+                <div>
+                    @if($customer->profile_picture)
+                        <a href="{{ route('admin.customers.download-profile-picture', $customer) }}" class="text-indigo-600 hover:text-indigo-900">Download Profile Picture</a>
+                    @else
+                        <p class="text-gray-500 text-sm">No profile picture uploaded</p>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Customer Info Card -->
     <div class="bg-white shadow rounded-lg">
         <div class="px-4 py-5 sm:p-6">
@@ -39,6 +73,21 @@
                 <div class="flex flex-col space-y-1">
                     <span class="text-sm text-gray-500">Next Service Reminder</span>
                     <span class="text-base text-gray-900">{{ $customer->next_service_reminder }}</span>
+                </div>
+                @php
+                    $primaryPurifier = $customer->purifiers->first();
+                @endphp
+                <div class="flex flex-col space-y-1">
+                    <span class="text-sm text-gray-500">Latitude</span>
+                    <span class="text-base text-gray-900">{{ $primaryPurifier?->latitude ?? '-' }}</span>
+                </div>
+                <div class="flex flex-col space-y-1">
+                    <span class="text-sm text-gray-500">Longitude</span>
+                    <span class="text-base text-gray-900">{{ $primaryPurifier?->longitude ?? '-' }}</span>
+                </div>
+                <div class="flex flex-col space-y-1 md:col-span-2">
+                    <span class="text-sm text-gray-500">Location Address</span>
+                    <span class="text-base text-gray-900">{{ $primaryPurifier?->location_address ?? '-' }}</span>
                 </div>
             </div>
         </div>

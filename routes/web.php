@@ -63,6 +63,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('customers', CustomerController::class);
         Route::get('customers/{customer}/download-id-proof', [CustomerController::class, 'downloadIdProof'])->name('customers.download-id-proof');
         Route::get('customers/{customer}/show-id-proof', [CustomerController::class, 'showIdProof'])->name('customers.show-id-proof');
+        Route::get('customers/{customer}/download-profile-picture', [CustomerController::class, 'downloadProfilePicture'])->name('customers.download-profile-picture');
+        Route::get('customers/{customer}/show-profile-picture', [CustomerController::class, 'showProfilePicture'])->name('customers.show-profile-picture');
         Route::get('customers-search', [CustomerController::class, 'search'])->name('customers.search');
         
         // Orders (Subscriptions)
